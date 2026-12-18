@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """기록 CSV 를 읽어 분류별로 묶어 보는 프로그램.
 
 실행
@@ -9,7 +8,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
-
+import sys
 import config
 
 
@@ -101,7 +100,12 @@ def 분석하고_출력하기(남김, 설정):
 
 
 def main():
-    설정 = config.설정()
+    이름 = sys.argv[1] if len(sys.argv) >= 2 else config.사용할_도메인
+
+    if 이름 not in config.DOMAINS:
+        raise SystemExit("지원하지 않는 도메인: " + 이름)
+
+    설정 = config.DOMAINS[이름]
     print("=== %s 분석 ===" % 설정["이름"])
 
     행들 = 읽기(설정["파일"])
